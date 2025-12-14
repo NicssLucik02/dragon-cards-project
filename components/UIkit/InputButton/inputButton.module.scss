@@ -1,0 +1,28 @@
+.inputButton {
+  cursor: pointer;
+  opacity: 0.8;
+  border-radius: var(--xs);
+  background: var(--black-3);
+  color: #fff6;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 40px;
+  font-size: 12px;
+  font-weight: 400;
+  -webkit-user-select: none;
+  user-select: none;
+  letter-spacing: 1px;
+
+  &:hover {
+    color: #fff;
+    background-color: var(--dark-cat);
+  }
+
+  &:active {
+    transform: scale(0.95);
+    animation: click 0.2s ease-in-out;
+  }
+}

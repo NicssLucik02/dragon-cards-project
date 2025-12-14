@@ -1,0 +1,23 @@
+@import "../../../styles/mixins.scss";
+
+.panelBalance {
+  display: flex;
+  height: 40px;
+  padding: 7px 10px 8px;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--xs, 4px);
+  background: var(--black-3);
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: auto;
+
+  &Label {
+    color: #ffffff80;
+  }
+
+  &Amount {
+    color: #ffffff;
+  }
+}

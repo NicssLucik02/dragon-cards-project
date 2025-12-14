@@ -1,0 +1,142 @@
+.dragonIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #0a0a1a 0%, #000 70%);
+}
+
+.caveBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(255, 100, 0, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(100, 50, 0, 0.2) 0%,
+      transparent 50%
+    );
+  animation: caveGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes caveGlow {
+  0% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.smokeOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(0, 0, 0, 0.6) 50%,
+    transparent 70%
+  );
+  animation: smokeFloat 6s ease-in-out infinite;
+}
+
+@keyframes smokeFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.dragonScales {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  transform: translate(-50%, -50%);
+}
+
+.scaleParticle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(45deg, #ff4500, #ffd700);
+  border-radius: 50% 0;
+  box-shadow: 0 0 10px rgba(255, 69, 0, 0.8);
+  animation: sparkle 2s ease-out infinite;
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    box-shadow: 0 0 5px rgba(255, 69, 0, 0.5);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(255, 69, 0, 1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.logo {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  font-weight: 900;
+  color: transparent;
+  background: linear-gradient(45deg, #ff4500, #ffd700, #ff1493);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(255, 69, 0, 0.8);
+  z-index: 20;
+}
+
+.fireOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 160, 0, 0.35) 0%,
+    rgba(255, 80, 0, 0.25) 40%,
+    rgba(0, 0, 0, 0.92) 70%
+  );
+  mix-blend-mode: screen;
+  z-index: 15;
+}
+
+.gamePanel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.dragonScales {
+  filter: drop-shadow(0 0 12px rgba(255, 120, 0, 0.6));
+}
+
+.scaleParticle {
+  backdrop-filter: blur(1px);
+}
