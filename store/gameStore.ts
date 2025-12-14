@@ -11,7 +11,6 @@ import { riskMultipliers } from "@/utils/riskMultipliers";
 
 import { betActions } from "./actions/betActions";
 import { betFlowActions } from "./actions/betFlowActions";
-import { initActions } from "./actions/initActions";
 import { riskActions } from "./actions/riskActions";
 import { shuffleActions } from "./actions/shuffleAction";
 import { swapActions } from "./actions/swapActions";
@@ -35,7 +34,6 @@ export const useGameStore = create<GameStore>()(
       revealIndex: 0,
       revealIntervalId: null,
       selectedBottomIndex: null,
-      swappingIndices: null,
       toggleSound: () => {
         const current = get().isSoundEnabled;
         set({ isSoundEnabled: !current });
@@ -46,7 +44,6 @@ export const useGameStore = create<GameStore>()(
 
       ...betActions(set, get),
       ...riskActions(set),
-      ...initActions(set, get),
       ...shuffleActions(set, get),
       ...betFlowActions(set, get),
       ...swapActions(set, get),

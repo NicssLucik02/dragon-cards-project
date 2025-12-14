@@ -26,7 +26,6 @@ export type GameStore = {
   losingIndices: number[];
   awaitRevealSound: boolean;
   selectedBottomIndex: number | null;
-  swappingIndices: [number, number] | null;
   isSoundEnabled: boolean;
   toggleSound: () => void;
 
@@ -37,12 +36,19 @@ export type GameStore = {
 
   setActiveRisk: (risk: Risks) => void;
 
-  initTopRow: () => void;
   shuffleTopRow: () => void;
   startRevealing: () => void;
   revealNextTopCard: () => void;
 
-  resetGame: () => void;
   startBetFlow: () => void;
-  selectOrSwapBottom: (index: number) => void;
+  reorderBottomRow: (newOrder: BoardCard[]) => void;
+};
+
+export type Particle = {
+  tx: number;
+  ty: number;
+  delay: number;
+  ix: number;
+  iy: number;
+  irot: number;
 };

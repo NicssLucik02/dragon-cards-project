@@ -1,0 +1,36 @@
+import { type DragEndEvent } from "@dnd-kit/core";
+import { arrayMove } from "@dnd-kit/sortable";
+
+import { useGameStore } from "@/store/gameStore";
+
+export const useBottomDnd = () => {
+  const { bottomRow, isRevealing, isShuffling, reorderBottomRow } =
+    useGameStore();
+
+  const disabled = isShuffling || isRevealing;
+  const ids = bottomRow.map((c) => c.id);
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    if (disabled) return;
+
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+
+    const oldIndex = bottomRow.findIndex((card) => card.id === active.id);
+    const newIndex = bottomRow.findIndex((card) => card.id === over.id);
+
+    if (oldIndex === -1 || newIndex === -1) return;
+
+    const imageOrder = bottomRow.map((c) => c.image);
+    const moved = arrayMove(imageOrder, oldIndex, newIndex);
+    const newOrder = bottomRow.map((c, i) => ({ ...c, image: moved[i] }));
+    reorderBottomRow(newOrder);
+  };
+
+  return {
+    bottomRow,
+    disabled,
+    handleDragEnd,
+    ids,
+  };
+};

@@ -40,7 +40,7 @@ export const BetPanel: React.FC<Props> = ({ isSmall }) => {
     }
   };
   const riskDisabled = isShuffling || isRevealing || awaitRevealSound;
-  const placeDisabled = riskDisabled;
+  const placeDisabled = riskDisabled || (Number(betAmount) || 0) <= 0;
 
   return (
     <div className={styles["betPanel"]}>

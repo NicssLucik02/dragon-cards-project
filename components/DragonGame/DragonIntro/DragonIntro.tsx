@@ -1,15 +1,9 @@
 import { AnimatePresence, motion } from "framer-motion";
 
+import { Particle } from "@/types/types";
+
 import styles from "./dragonIntro.module.scss";
 
-type Particle = {
-  tx: number;
-  ty: number;
-  delay: number;
-  ix: number;
-  iy: number;
-  irot: number;
-};
 type Props = {
   mounted: boolean;
   isIntroFinished: boolean;

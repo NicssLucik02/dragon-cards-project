@@ -1,50 +1,63 @@
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { StaticImageData } from "next/image";
-import { useRef } from "react";
 
 import { Card } from "@/components/UIkit/Card/Card";
 import { useBottomState } from "@/hooks/useBottomState";
-import { useSwapAnimation } from "@/hooks/useSwapAnimation";
-import { useGameStore } from "@/store/gameStore";
 
 import styles from "./bottomRow.module.scss";
 
 type Props = {
+  id: number;
   image: StaticImageData;
   multiplier?: string;
   index: number;
+  disabled: boolean;
 };
 
-export const BottomRow: React.FC<Props> = ({ image, index, multiplier }) => {
-  const { selectOrSwapBottom, swappingIndices } = useGameStore();
-
-  const { disabled, displayMultiplier, isLost, isSelected, isWinner } =
-    useBottomState({
-      fallbackMultiplier: multiplier,
-      index,
-    });
-  const ref = useRef<HTMLDivElement>(null);
-  const { isSwapping, style } = useSwapAnimation({
-    containerRef: ref,
+export const SortableBottomRow: React.FC<Props> = ({
+  disabled,
+  id,
+  image,
+  index,
+  multiplier,
+}) => {
+  const { displayMultiplier, isLost, isSelected, isWinner } = useBottomState({
+    fallbackMultiplier: multiplier,
     index,
-    swappingIndices,
   });
 
-  const handleClick = () => {
-    if (!disabled) {
-      selectOrSwapBottom(index);
-    }
-  };
+  const {
+    attributes,
+    isDragging,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+  } = useSortable({
+    disabled,
+    id,
+  });
+
+  const style = {
+    cursor: disabled ? "not-allowed" : isDragging ? "grabbing" : "grab",
+    opacity: isDragging ? 0.7 : 1,
+    transform: CSS.Transform.toString(transform),
+    transition: isDragging ? "transform 0ms" : transition,
+    zIndex: isDragging ? 100 : 1,
+  } as React.CSSProperties;
 
   return (
     <div
-      ref={ref}
       data-bottom-index={index}
       className={`${styles["gameBoardRowContainer"]} ${isSelected ? styles["selected"] : ""} ${disabled ? styles["disabled"] : ""}`}
-      onClick={handleClick}
     >
       <div
-        className={`${styles["cardMover"]} ${isSwapping ? styles["swapping"] : ""}`}
+        ref={setNodeRef}
+        className={styles["cardMover"]}
         style={style}
+        {...attributes}
+        {...(!disabled ? listeners : {})}
       >
         <Card
           backgroundImage={image}
