@@ -10,7 +10,6 @@ import styles from "./bottomRow.module.scss";
 type Props = {
   id: number;
   image: StaticImageData;
-  multiplier?: string;
   index: number;
   disabled: boolean;
 };
@@ -20,10 +19,8 @@ export const SortableBottomRow: React.FC<Props> = ({
   id,
   image,
   index,
-  multiplier,
 }) => {
-  const { displayMultiplier, isLost, isSelected, isWinner } = useBottomState({
-    fallbackMultiplier: multiplier,
+  const { isSelected } = useBottomState({
     index,
   });
 
@@ -35,6 +32,7 @@ export const SortableBottomRow: React.FC<Props> = ({
     transform,
     transition,
   } = useSortable({
+    animateLayoutChanges: () => false,
     disabled,
     id,
   });
@@ -43,7 +41,7 @@ export const SortableBottomRow: React.FC<Props> = ({
     cursor: disabled ? "not-allowed" : isDragging ? "grabbing" : "grab",
     opacity: isDragging ? 0.7 : 1,
     transform: CSS.Transform.toString(transform),
-    transition: isDragging ? "transform 0ms" : transition,
+    transition: transition ? `${transition}, opacity 0.2s` : "opacity 0.2s",
     zIndex: isDragging ? 100 : 1,
   } as React.CSSProperties;
 
@@ -63,16 +61,9 @@ export const SortableBottomRow: React.FC<Props> = ({
           backgroundImage={image}
           reversed={true}
           index={index}
-          active={isSelected}
+          active={isSelected || isDragging}
         />
       </div>
-      {displayMultiplier && (
-        <div
-          className={`${styles["gameBoardRowMultiplier"]} ${isWinner ? styles["gameBoardRowMultiplierWinner"] : ""} ${isLost ? styles["lost"] : ""}`}
-        >
-          {displayMultiplier}
-        </div>
-      )}
     </div>
   );
 };

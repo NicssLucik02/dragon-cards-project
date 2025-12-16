@@ -58,6 +58,7 @@ export const BetPanel: React.FC<Props> = ({ isSmall }) => {
             divideBet={divideBet}
             multiplyBet={multiplyBet}
             maxBet={maxBet}
+            disabled={riskDisabled}
           />
         </div>
 

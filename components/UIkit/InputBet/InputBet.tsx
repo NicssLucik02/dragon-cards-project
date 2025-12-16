@@ -8,10 +8,12 @@ type Props = {
   divideBet: () => void;
   multiplyBet: () => void;
   maxBet: () => void;
+  disabled?: boolean;
 };
 
 export const InputBet: React.FC<Props> = ({
   betAmount,
+  disabled,
   divideBet,
   maxBet,
   multiplyBet,
@@ -24,12 +26,13 @@ export const InputBet: React.FC<Props> = ({
         type="number"
         value={betAmount}
         onChange={setBetAmount}
+        disabled={disabled}
         placeholder="0.00"
       />
       <div className={styles["inputBetButtons"]}>
-        <InputButton content="1/2" action={divideBet} />
-        <InputButton content="X2" action={multiplyBet} />
-        <InputButton content="Max" action={maxBet} />
+        <InputButton content="1/2" action={divideBet} disabled={disabled} />
+        <InputButton content="X2" action={multiplyBet} disabled={disabled} />
+        <InputButton content="Max" action={maxBet} disabled={disabled} />
       </div>
     </div>
   );

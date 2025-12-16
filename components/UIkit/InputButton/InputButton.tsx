@@ -6,16 +6,22 @@ import styles from "./inputButton.module.scss";
 type Props = {
   content: string;
   action: () => void;
+  disabled?: boolean;
 };
 
-export const InputButton: React.FC<Props> = ({ action, content }) => {
+export const InputButton: React.FC<Props> = ({ action, content, disabled }) => {
   const handleClick = () => {
+    if (disabled) return;
     playSound(SoundKey.Click);
     action();
   };
   const { playSound } = useGameSounds();
   return (
-    <button className={styles["inputButton"]} onClick={handleClick}>
+    <button
+      className={styles["inputButton"]}
+      onClick={handleClick}
+      disabled={disabled}
+    >
       {content}
     </button>
   );

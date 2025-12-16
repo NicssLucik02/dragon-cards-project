@@ -21,10 +21,13 @@ export const useBottomDnd = () => {
 
     if (oldIndex === -1 || newIndex === -1) return;
 
-    const imageOrder = bottomRow.map((c) => c.image);
-    const moved = arrayMove(imageOrder, oldIndex, newIndex);
-    const newOrder = bottomRow.map((c, i) => ({ ...c, image: moved[i] }));
-    reorderBottomRow(newOrder);
+    const newOrder = arrayMove(bottomRow, oldIndex, newIndex);
+    const fixedOrder = newOrder.map((card, index) => ({
+      ...card,
+      multiplier: bottomRow[index].multiplier,
+    }));
+
+    reorderBottomRow(fixedOrder);
   };
 
   return {
