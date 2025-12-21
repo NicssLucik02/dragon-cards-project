@@ -4,6 +4,7 @@ import { StaticImageData } from "next/image";
 
 import { Card } from "@/components/UIkit/Card/Card";
 import { useBottomState } from "@/hooks/useBottomState";
+import { useGameStore } from "@/store/gameStore";
 
 import styles from "./bottomRow.module.scss";
 
@@ -20,9 +21,11 @@ export const SortableBottomRow: React.FC<Props> = ({
   image,
   index,
 }) => {
-  const { isSelected } = useBottomState({
+  const { disabled: slotDisabled, isSelected } = useBottomState({
     index,
   });
+
+  const selectBottomIndex = useGameStore((state) => state.selectBottomIndex);
 
   const {
     attributes,
@@ -54,6 +57,10 @@ export const SortableBottomRow: React.FC<Props> = ({
         ref={setNodeRef}
         className={styles["cardMover"]}
         style={style}
+        onClick={() => {
+          if (disabled || slotDisabled || isDragging) return;
+          selectBottomIndex(index);
+        }}
         {...attributes}
         {...(!disabled ? listeners : {})}
       >

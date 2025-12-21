@@ -1,3 +1,4 @@
+import { GAME_CONFIG } from "@/constants/gameConfig";
 import { BoardCard, GameStore } from "@/types/types";
 
 type SetFn = (
@@ -6,8 +7,8 @@ type SetFn = (
 
 export const betFlowActions = (set: SetFn, get: () => GameStore) => ({
   startBetFlow: () => {
-    const { balance, betAmount, isRevealing, isShuffling } = get();
-    const bet = Number(betAmount) || 0;
+    const { balance, betAmountCents, isRevealing, isShuffling } = get();
+    const bet = betAmountCents / 100;
     if (bet <= 0 || bet > balance || isShuffling || isRevealing) return;
 
     set({ balance: balance - bet });
@@ -24,6 +25,6 @@ export const betFlowActions = (set: SetFn, get: () => GameStore) => ({
     });
     setTimeout(() => {
       get().shuffleTopRow();
-    }, 1200);
+    }, GAME_CONFIG.BET_FLOW_DELAY_MS);
   },
 });

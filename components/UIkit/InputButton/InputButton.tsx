@@ -10,12 +10,14 @@ type Props = {
 };
 
 export const InputButton: React.FC<Props> = ({ action, content, disabled }) => {
+  const { playSound } = useGameSounds();
+
   const handleClick = () => {
     if (disabled) return;
     playSound(SoundKey.Click);
     action();
   };
-  const { playSound } = useGameSounds();
+
   return (
     <button
       className={styles["inputButton"]}

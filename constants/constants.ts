@@ -21,5 +21,5 @@ export const bottomRow: BoardCard[] = [
   { id: 103, image: Frost, multiplier: "5x" },
   { id: 104, image: Shadow, multiplier: "2x" },
   { id: 105, image: Valley, multiplier: "2x" },
-  { id: 106, image: Storm, multiplier: "7 x" },
+  { id: 106, image: Storm, multiplier: "7x" },
 ];

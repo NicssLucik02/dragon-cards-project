@@ -12,6 +12,7 @@ export type TopCard = BoardCard & { flipped: boolean };
 
 export type GameStore = {
   betAmount: string;
+  betAmountCents: number;
   balance: number;
   activeRisk: Risks;
 
@@ -42,6 +43,7 @@ export type GameStore = {
 
   startBetFlow: () => void;
   reorderBottomRow: (newOrder: BoardCard[]) => void;
+  selectBottomIndex: (index: number) => void;
 };
 
 export type Particle = {

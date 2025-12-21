@@ -9,7 +9,7 @@ export function calculateWin(get: () => GameStore) {
     }
   }
 
-  const bet = Number(state.betAmount) || 0;
+  const betAmountCents = state.betAmountCents;
   const lostMatches = matches.filter(
     (i) => (state.bottomRow[i].multiplier ?? "Lost") === "Lost",
   );
@@ -22,21 +22,21 @@ export function calculateWin(get: () => GameStore) {
     };
   }
 
-  let payout = 0;
+  let payoutCents = 0;
   const winners: number[] = [];
   matches.forEach((i) => {
     const multStr = state.bottomRow[i].multiplier ?? "Lost";
     const m = parseFloat(multStr);
     if (!isNaN(m) && m > 0) {
-      payout += bet * m;
+      payoutCents += Math.round(betAmountCents * m);
       winners.push(i);
     }
   });
 
   return {
     losingIndices: [],
-    newBalance: state.balance + payout,
-    winAmount: payout,
+    newBalance: state.balance + payoutCents / 100,
+    winAmount: payoutCents / 100,
     winningIndices: winners,
   };
 }

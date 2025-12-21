@@ -13,4 +13,13 @@ export const swapActions = (set: SetFn, get: () => GameStore) => ({
       selectedBottomIndex: null,
     });
   },
+
+  selectBottomIndex: (index: number) => {
+    const { awaitRevealSound, isRevealing, isShuffling, selectedBottomIndex } =
+      get();
+    if (isShuffling || isRevealing || awaitRevealSound) return;
+    set({
+      selectedBottomIndex: selectedBottomIndex === index ? null : index,
+    });
+  },
 });

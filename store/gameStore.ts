@@ -22,6 +22,7 @@ export const useGameStore = create<GameStore>()(
       awaitRevealSound: false,
       balance: 1000,
       betAmount: "1.00",
+      betAmountCents: 100,
       bottomRow: bottomRowConst.map((c, i) => {
         const ms = riskMultipliers(Risks.Low, bottomRowConst.length);
         const v = ms[i] as number | "Lost";

@@ -1,17 +1,11 @@
-export const divide = (betAmount: string) => {
-  const calculateBet = Number(betAmount) / 2;
-  if (calculateBet <= 0) {
-    return "0";
-  } else {
-    return calculateBet.toFixed(2).toString();
-  }
-};
+const MIN_BET_CENTS = 100;
+const MAX_BET_CENTS = 100000;
 
-export const multiply = (betAmount: string) => {
-  const calculateBet = Number(betAmount) * 2;
-  if (calculateBet > 1000) {
-    return "1000";
-  } else {
-    return calculateBet.toFixed(2).toString();
-  }
-};
+export const formatBetAmount = (betAmountCents: number) =>
+  (betAmountCents / 100).toFixed(2);
+
+export const divide = (betAmountCents: number) =>
+  Math.max(MIN_BET_CENTS, Math.round(betAmountCents / 2));
+
+export const multiply = (betAmountCents: number) =>
+  Math.min(MAX_BET_CENTS, betAmountCents * 2);

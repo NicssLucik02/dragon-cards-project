@@ -1,4 +1,5 @@
 import { topRow } from "@/constants/constants";
+import { GAME_CONFIG } from "@/constants/gameConfig";
 import { GameStore } from "@/types/types";
 import { calculateWin } from "@/utils/calculateWin";
 
@@ -52,7 +53,7 @@ export const shuffleActions = (set: SetFn, get: () => GameStore) => ({
     });
     setTimeout(() => {
       set({ awaitRevealSound: true, isShuffling: false });
-    }, 300);
+    }, GAME_CONFIG.SHUFFLE_DELAY_MS);
   },
 
   startRevealing: () => {
@@ -61,7 +62,7 @@ export const shuffleActions = (set: SetFn, get: () => GameStore) => ({
     if (isRevealing) return;
     const interval = setInterval(() => {
       get().revealNextTopCard();
-    }, 350);
+    }, GAME_CONFIG.REVEAL_INTERVAL_MS);
     set({
       awaitRevealSound: false,
       isRevealing: true,

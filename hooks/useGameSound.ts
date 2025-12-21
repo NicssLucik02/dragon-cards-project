@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 
+import { GAME_CONFIG } from "@/constants/gameConfig";
 import { useGameStore } from "@/store/gameStore";
 import { SoundKey } from "@/types/enums";
 
@@ -27,7 +28,7 @@ export const useGameSounds = () => {
     Object.entries(soundMap).forEach(([key, src]) => {
       const audio = new Audio(src);
       audio.preload = "auto";
-      audio.volume = 0.6;
+      audio.volume = GAME_CONFIG.DEFAULT_VOLUME;
       audioRefs.current[key as SoundKey] = audio;
     });
 
@@ -42,6 +43,11 @@ export const useGameSounds = () => {
     };
   }, []);
 
+  const onPlayError = useCallback((key: SoundKey, error: unknown) => {
+    if (process.env.NODE_ENV === "production") return;
+    console.warn(`[sound] failed to play "${key}"`, error);
+  }, []);
+
   const playSound = useCallback(
     (key: SoundKey) => {
       if (!isSoundEnabled) return;
@@ -49,10 +55,10 @@ export const useGameSounds = () => {
       const audio = audioRefs.current[key];
       if (audio) {
         audio.currentTime = 0;
-        audio.play().catch(() => {});
+        audio.play().catch((error) => onPlayError(key, error));
       }
     },
-    [isSoundEnabled],
+    [isSoundEnabled, onPlayError],
   );
 
   const playSoundAndWait = useCallback(
@@ -61,13 +67,13 @@ export const useGameSounds = () => {
       const audio = audioRefs.current[key];
       if (!audio) return;
       audio.currentTime = 0;
-      await audio.play().catch(() => {});
+      await audio.play().catch((error) => onPlayError(key, error));
       await new Promise<void>((resolve) => {
         const handler = () => resolve();
         audio.addEventListener("ended", handler, { once: true });
       });
     },
-    [isSoundEnabled],
+    [isSoundEnabled, onPlayError],
   );
 
   const clickSound = () => {

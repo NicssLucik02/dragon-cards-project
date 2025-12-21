@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { GAME_CONFIG } from "@/constants/gameConfig";
 import { SoundKey } from "@/types/enums";
 
 import { useGameSounds } from "./useGameSound";
@@ -8,7 +9,7 @@ export const useDragonIntro = () => {
   const [isIntroFinished, setIsIntroFinished] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { playSound } = useGameSounds();
-  const INTRO_MS = 2600;
+  const introTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   type Particle = {
     tx: number;
@@ -25,17 +26,22 @@ export const useDragonIntro = () => {
     let rafId = 0;
     rafId = requestAnimationFrame(() => setMounted(true));
     playSound(SoundKey.Reveal);
-    const t = setTimeout(() => setIsIntroFinished(true), INTRO_MS);
+    if (introTimeoutRef.current) clearTimeout(introTimeoutRef.current);
+    introTimeoutRef.current = setTimeout(
+      () => setIsIntroFinished(true),
+      GAME_CONFIG.INTRO_DURATION_MS,
+    );
     return () => {
       cancelAnimationFrame(rafId);
-      clearTimeout(t);
+      if (introTimeoutRef.current) clearTimeout(introTimeoutRef.current);
+      introTimeoutRef.current = null;
     };
   }, [playSound]);
 
   useEffect(() => {
     if (!mounted) return;
-    const count = 36;
-    const radius = 140;
+    const count = GAME_CONFIG.PARTICLE_COUNT;
+    const radius = GAME_CONFIG.PARTICLE_RADIUS;
     const next: Particle[] = Array.from({ length: count }).map((_, i) => {
       const angle = (i / count) * Math.PI * 2;
       const tx = Math.cos(angle) * radius;
