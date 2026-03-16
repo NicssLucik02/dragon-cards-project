@@ -1,0 +1,37 @@
+.gameBoard {
+  min-width: 300px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  background: #10151f;
+  box-shadow: 0 4px 10.1px #00000040;
+
+  &Container {
+    width: 100%;
+  }
+
+  &Field {
+    background: url("../../../assets/images/gameBoardBackground.jpeg");
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    background-size: 100% 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 700px;
+
+    &Rows {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    &Row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(50px, 200px));
+      justify-content: center;
+      gap: 15px;
+    }
+  }
+}

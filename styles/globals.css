@@ -1,0 +1,66 @@
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --background-color: rgb(10, 14, 22);
+  --main-color: rgba(255, 255, 255, 1);
+  --panel-background-color: rgb(20, 26, 38);
+  --primary-color: #0a0e16;
+  --black-1: #10151f;
+  --black-2: #0f141e;
+  --black-3: #1b2030;
+  --black-4: #101521;
+  --moon: #0e111b;
+  --night-light: #181f2f;
+  --dirty-sky: #1f273a;
+  --smog: #a8bec9;
+  --grey-1: #141a26;
+  --grey-3: #ffffff66;
+  --dark-cat: #222734;
+  --starlight-25: #ffffff40;
+  --starlight-100: #fff;
+  --light-grey: #242a32;
+  --tank-oil: #0e141e;
+  --dark: #0c1019;
+  --night: #0e1113;
+  --blue-1: #025cc1;
+  --paradise: #d9f4ff;
+  --primary-font: "Rubik";
+  --secondary-font: "Montserrat";
+  --xs: 4px;
+  --sm: 8px;
+  --md: 12px;
+  --color-error: #f1323e;
+}
+
+body {
+  height: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  color: #333;
+  background-color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--primary-font);
+}
+
+.wrapper {
+  width: 100%;
+  background: var(--primary-color);
+  min-height: 100dvh;
+  overflow: auto;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

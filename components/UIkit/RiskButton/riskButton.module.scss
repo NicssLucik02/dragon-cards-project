@@ -1,0 +1,27 @@
+.riskButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--black-3);
+  border: none;
+  border-radius: var(--xs);
+  text-transform: capitalize;
+  color: var(--starlight-25);
+  padding: 7px 10px 8px;
+  gap: 10px;
+  flex: 1 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--dark-cat);
+  }
+}
+
+.active {
+  color: #ffd026;
+  background: var(--dark-cat);
+  box-shadow: 0 0 7.4px #ffd0260d inset;
+  border-radius: 4px;
+}
